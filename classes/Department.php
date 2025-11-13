@@ -1,6 +1,6 @@
 <?php
 
-class Department
+class Department implements IReadAndWrite
 {
 
     private int $id;
@@ -111,7 +111,7 @@ public function __construct(string $name = null)
     }
 
     // alle erstellten departments auslesen
-    public static function getDepartments(): array
+    public function getAllDepartments(): array
     {
         return self::$departments;
 
@@ -121,7 +121,7 @@ public function __construct(string $name = null)
     public function getByName(string $name): ?Department
     {
         $d = null;
-        $departments = self::getDepartments();
+        $departments = self::getAllDepartments();
 
         foreach ($departments as $department) {
             if ($department->getName() === $name) {
@@ -146,5 +146,19 @@ public function __construct(string $name = null)
 //        }
 //        return $emps;
 //    }
+
+    public function getById(int $id): ?Department
+    {
+        $department= null;
+        $departments = self::getAllDepartments();
+        //welches Department hat die richtige id?
+        foreach ($departments as $d) {
+            if ($d->getId() === $id) {
+                $department = $d;
+            break;
+            }
+        }
+        return $department;
+    }
 
 }

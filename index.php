@@ -3,6 +3,7 @@
 include 'classes/Department.php';
 include 'classes/Gender.php';  // EmployeeでGenderを使うためGernder.phpを先にロードする
 include 'classes/Employee.php';
+include 'classes/IReadAndWrite.php';
 //$departments = [
 //    new Department('HR'),
 //    new Department('Verkauf'),
@@ -61,29 +62,37 @@ Employee::setEmployees();
 //print_r(((new Department())->getEmployeesInDepartments((new Department())->getName('HR'))));
 //echo '</pre>';
 
-$departments = Department::getDepartments();
+$departments = Department::getAllDepartments();
+$employees = Employee::getAllEmployees();
 // überprüfen ob php csv-Dateien schreiben und lesen kann:
+//echo '<pre>';
+//print_r($departments);
+//echo '</pre>';
+//$fp = fopen('file2.csv', 'w');
+//fputcsv($fp, ['id','name'], ',', '"', '');
+//    foreach ($departments as $department) {
+//        fputcsv($fp, [$department->getId(), $department->getName()], ',', '"', '');
+//    }
+//    fclose($fp);
+//
+//
+//$row = 1;
+//if (($handle = fopen("file2.csv", "r")) !== FALSE) {
+//    while (($data = fgetcsv($handle, 1000, ",")) !== FALSE) {
+//        $num = count($data);
+//        echo "<p> $num Felder in Zeile $row: <br /></p>\n";
+//        $row++;
+//        for ($c=0; $c < $num; $c++) {
+//            echo $data[$c] . "<br />\n";
+//        }
+//    }
+//    fclose($handle);
+//}
 echo '<pre>';
-print_r($departments);
+print_r($employees);
 echo '</pre>';
-$fp = fopen('file2.csv', 'w');
-fputcsv($fp, ['id','name'], ',', '"', '');
-    foreach ($departments as $department) {
-        fputcsv($fp, [$department->getId(), $department->getName()], ',', '"', '');
-    }
-    fclose($fp);
-
-
-$row = 1;
-if (($handle = fopen("file2.csv", "r")) !== FALSE) {
-    while (($data = fgetcsv($handle, 1000, ",")) !== FALSE) {
-        $num = count($data);
-        echo "<p> $num Felder in Zeile $row: <br /></p>\n";
-        $row++;
-        for ($c=0; $c < $num; $c++) {
-            echo $data[$c] . "<br />\n";
-        }
-    }
-    fclose($handle);
-}
+$test = new Employee();
+echo '<pre>';
+print_r($employee = $test->getById(1));
+echo '</pre>';
 

@@ -1,7 +1,7 @@
 <?php
 
 
-class Employee
+class Employee implements IReadAndWrite
 {
     public static array $employees =[];
     private int $id;
@@ -113,7 +113,7 @@ class Employee
 
     public static function setEmployees():void
     {
-        $departments = Department::getDepartments();
+        $departments = Department::getAllDepartments();
         [$hr, $verkauf, $production] = $departments;
 
         new Employee(Gender::W, 'Petra', 'Pan', $hr);
@@ -122,14 +122,14 @@ class Employee
         new Employee(Gender::M, 'Kotaro', 'Takahashi', $verkauf);
         new Employee(Gender::W, 'Nana', 'Moroboshi', $hr);
     }
-    public static function getEmployees():array
+    public function getAllEmployees():array
     {
         return self::$employees;
     }
 
     public function getEmployeesByDepartment(Department $department): array{
         $emps = [];
-        foreach (self::getEmployees() as $employee){
+        foreach (self::getAllEmployees() as $employee){
             if($department ->getId()===$employee->getDepartmentId()){
                 $emps[] = $employee;
             }
@@ -147,6 +147,22 @@ public function getByName(string $fullName):array
     return $result;
 }
 
+    /**
+     * @param int $id
+     * @return Employee|null
+     */
+public function getById(int $id): ?Employee
+{
+    $employee = null;
+    $employees = self::getAllEmployees();
+    foreach ($employees as $e){
+        if($e->getId() === $id){
+            $employee = $e;
+            break;
+        }
+    }
+    return $employee;
+}
 
 
 
