@@ -15,3 +15,5 @@ foreach ($list as $fields) {
 
 fclose($fp);
 //一度実行すると（ブラウザで実行）CSVデータが勝手に作成される
+
+
