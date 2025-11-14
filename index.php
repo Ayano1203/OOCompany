@@ -1,13 +1,28 @@
 <?php
 
-include 'classes/Department.php';
-include 'classes/Gender.php';  // EmployeeでGenderを使うためGernder.phpを先にロードする
-include 'classes/Employee.php';
-include 'classes/IReadAndWrite.php';
+//include 'classes/Department.php';
+//include 'classes/Gender.php';  // EmployeeでGenderを使うためGernder.phpを先にロードする
+//include 'classes/Employee.php';
+//include 'classes/IReadAndWrite.php';
 
 spl_autoload_register(function (string $class) {
     include 'classes/' . $class . '.php';
 });
+
+
+$action = isset($_GET['action']) ? $_GET['action'] : false;
+
+if ($action == 'showEditDepartment') {
+    $view = 'editDepartment';
+}elseif ($action == 'showEditEmployee') {
+    $view = 'editEmployee';
+}elseif ($action == 'showListDepartments') {
+    $view = 'listDepartments';
+}else {
+    //Standartausgabe
+    $view = 'listEmployees';
+}
+
 
 
 //$departments = [
@@ -42,8 +57,8 @@ spl_autoload_register(function (string $class) {
 
 //Kurzform
 //Department::departments erstellen
-Department::setDepartments();
-Employee::setEmployees();
+//Department::setDepartments();
+//Employee::setEmployees();
 //departments aufrufen
 //$departments = Department::getDepartments();
 //
@@ -68,8 +83,8 @@ Employee::setEmployees();
 //print_r(((new Department())->getEmployeesInDepartments((new Department())->getName('HR'))));
 //echo '</pre>';
 
-$departments = Department::getAllDepartments();
-$employees = Employee::getAllEmployees();
+//$departments = Department::getAllDepartments();
+//$employees = Employee::getAllEmployees();
 // überprüfen ob php csv-Dateien schreiben und lesen kann:
 //echo '<pre>';
 //print_r($departments);
@@ -94,12 +109,16 @@ $employees = Employee::getAllEmployees();
 //    }
 //    fclose($handle);
 //}
-echo '<pre>';
-print_r($employees);
-echo '</pre>';
-$test = new Employee();
-echo '<pre>';
-print_r($employee = $test->getById(1));
-echo '</pre>';
+//echo '<pre>';
+//print_r($employees);
+//echo '</pre>';
+//$test = new Employee();
+//echo '<pre>';
+//print_r($employee = $test->getById(1));
+//echo '</pre>';
 
 //bin in branch viewsEinbauen
+
+//$view ='editDepartment';
+//$view ='listDepartments';
+include 'views/'.$view .'.php';
