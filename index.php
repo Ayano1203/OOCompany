@@ -4,6 +4,12 @@ include 'classes/Department.php';
 include 'classes/Gender.php';  // EmployeeでGenderを使うためGernder.phpを先にロードする
 include 'classes/Employee.php';
 include 'classes/IReadAndWrite.php';
+
+spl_autoload_register(function (string $class) {
+    include 'classes/' . $class . '.php';
+});
+
+
 //$departments = [
 //    new Department('HR'),
 //    new Department('Verkauf'),
