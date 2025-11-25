@@ -2,163 +2,131 @@
 
 class Department implements IReadAndWrite
 {
-
+    // wie PK
     private int $id;
+
     private string $name;
+
     static int $counter = 0;
-//    static array $HRArray = [];
-//    static array $ProductionArray = [];
-//    static array $VerkaufArray = [];
+
     static array $departments = [];
-    //employee Array, welches alle Mitarbeiter dieser Abteilung enthält
-/**
-*var Employee[]
-*/
-    private array $employees = [];
 
     /**
      * @param string $name
      */
-
-public function __construct(string $name = null)
+    public function __construct(string $name = null)
     {
-        if (isset ($name)){
+        if (isset ($name)) {
 
             $this->name = $name;
             self::$counter++;
             $this->id = self::$counter;
             self::$departments[] = $this;
-
         }
 
     }
 
-    /**
-     * @return int
-     */
-    public function getId():int
+
+    public function getId(): int
     {
         return $this->id;
     }
 
-    /**
-     * @return string
-     */
-    public function getName():string
+    public function getName(): string
     {
         return $this->name;
     }
 
-    /**
-     * @param string $name
-     */
-    public function setName(string $name): void
+    public function setName(string $name): Department
     {
         $this->name = $name;
+        return $this;
     }
 
-    public function getEmployees(): array
-    {
-        return $this->employees;
-    }
-
-
-    public function setEmployees(array $employees): void
-    {
-        $this->employees = $employees;
-    }
-
-
-//    public static function getSumDepartmentEmployee(string $departmentName):int
-//    {
-//        switch ($departmentName) {
-//            case 'HR':
-//                $ausgabe = Department::$HRSum;
-//                break;
-//            case 'Production':
-//                $ausgabe = Department::$ProductionSum;
-//                break;
-//            case 'Verkauf':
-//                $ausgabe = Department::$VerkaufSum;
-//                break;
-//        }
-//        return $ausgabe;
-//
-//    }
-//この関数で部署名を入れれば部署ごとのメンバーの名前を出す
-//public static function getNameDP(string $departmentName):array
-//{
-//    switch ($departmentName) {
-//            case 'HR':
-//                $array = Department::$HRArray;
-//                break;
-//            case 'Production':
-//                $array = Department::$ProductionArray;
-//                break;
-//            case 'Verkauf':
-//                $array = Department::$VerkaufArray;
-//                break;
-//        }
-//        return $array;
-//}
-
-//alle Departments als Array erstellen und in self $departments schreiben:indexではなくここでDepartmentを作成
+// alle departments als Array erstellen und in self $departments schreiben
     public static function setDepartments(): void
     {
-            new Department('HR');
-            new Department('Verkauf');
-            new Department('Production');
+        new Department('HR');
+        new Department('Verkauf');
+        new Department('Produktion');
+    }
+
+    public function getDepartments(): array
+    {
+        return self::$departments;
     }
 
     // alle erstellten departments auslesen
-    public function getAllDepartments(): array
+
+    /**
+     * @return Department[]
+     */
+    public function getAll(): array
     {
         return self::$departments;
-
     }
-
 
     public function getByName(string $name): ?Department
     {
         $d = null;
-        $departments = self::getAllDepartments();
+        $departments = $this->getAll();
 
         foreach ($departments as $department) {
+
             if ($department->getName() === $name) {
                 $d = $department;
             }
+
         }
         return $d;
     }
 
-    public function addEmployee(Employee $employee): void
-    {
-        $this->employees[] = $employee;
-    }
-
-//    public function getEmployeesInDepartments(Department $department): array
-//    {
-//        Employee::setEmployees() =$this->employees;
-//        foreach ($this->employees as $employee) {
-//            if($employee->getDepartment()->getDepartmentName() === $department->getName()) {
-//                $emps[] = $employee;
-//            }
-//        }
-//        return $emps;
-//    }
-
     public function getById(int $id): ?Department
     {
-        $department= null;
-        $departments = self::getAllDepartments();
-        //welches Department hat die richtige id?
+        $department = null;
+        $departments = $this->getAll();
+        // welches Department hat die richtige id?
         foreach ($departments as $d) {
             if ($d->getId() === $id) {
                 $department = $d;
-            break;
+                break;
             }
         }
         return $department;
     }
+
+    public function load():  array
+    {
+
+    // Alle Zeilen der Datei lesen und Zeilenumbrüche ignorieren
+        $lines = file("csv/departments.csv", FILE_IGNORE_NEW_LINES);
+        $departmentArr = [];
+    // Jede Zeile durchlaufen
+        foreach ($lines as $line) {
+            // Zeile anhand von Kommas in ein Array aufteilen
+            $data = str_getcsv($line);
+            // Daten verarbeiten
+
+            $departmentArr[] = $data;
+        }
+        return $departmentArr;
+    }
+
+    public function buildDepartments(array $departmentArr): void
+    {
+
+        foreach ($departmentArr as $department) {
+            self::$departments[] = (new Department())->setName($department[1])->setId($department[0]);
+        }
+
+    }
+
+    public function setId(int $id): Department
+    {
+        $this->id = $id;
+        return $this;
+    }
+
+
 
 }

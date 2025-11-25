@@ -10,21 +10,50 @@ spl_autoload_register(function (string $class) {
 });
 
 
-$action = isset($_GET['action']) ? $_GET['action'] : false;
+//null coalescing  operator
+$action = $_GET['action'] ?? 'showListDepartments';
 
-if ($action == 'showEditDepartment') {
-    $view = 'editDepartment';
-}elseif ($action == 'showEditEmployee') {
-    $view = 'editEmployee';
-}elseif ($action == 'showListDepartments') {
-    $view = 'listDepartments';
-}else {
-    //Standartausgabe
-    $view = 'listEmployees';
+//ternär operator /isset version
+//$action = isset($_GET['action']) ? $_GET['action'] : 'showListDepartments';
+
+//if-else Version
+//if(isset[$_GET['action])){
+//      $action = $_GET['action'];
+//} else {
+//      $action = 'showListDepartments';
+//}
+
+
+//if ($action == 'showEditDepartment') {
+//    $view = 'editDepartment';
+//}elseif ($action == 'showEditEmployee') {
+//    $view = 'editEmployee';
+//}elseif ($action == 'showListDepartments') {
+//    // wir brauchen eine die Daten von $departments um sie anzeigen zu können
+//    $view = 'listDepartments';
+//}else {
+//    //Standartausgabe
+//    $view = 'listEmployees';
+//}
+
+switch ($action) {
+    case 'showAddDepartment':
+        $view = 'addDepartment';
+        break;
+    case 'showListDepartments':
+        $departmentsArr = (new Department())->load();
+        (new Department())->buildDepartments($departmentsArr);
+        $view = 'listDepartments';
+        break;
+    case 'showAddEmployee':
+        $view = 'addEmployee';
+        break;
+    case 'showListEmployees':
+        $view = 'listEmployees';
+        break;
+    default:
+        $view = 'listDepartments';
 }
-
-
-
 //$departments = [
 //    new Department('HR'),
 //    new Department('Verkauf'),
@@ -122,3 +151,4 @@ if ($action == 'showEditDepartment') {
 //$view ='editDepartment';
 //$view ='listDepartments';
 include 'views/'.$view .'.php';
+
