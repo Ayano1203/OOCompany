@@ -64,9 +64,10 @@ class Employee implements IReadAndWrite
         return $this->firstName;
     }
 
-    public function setFirstName(string $firstName): void
+    public function setFirstName(string $firstName): self
     {
         $this->firstName = $firstName;
+        return $this;
     }
 
     public function getLastName(): string
@@ -74,9 +75,10 @@ class Employee implements IReadAndWrite
         return $this->lastName;
     }
 
-    public function setLastName(string $lastName): void
+    public function setLastName(string $lastName): self
     {
         $this->lastName = $lastName;
+        return $this;
     }
 
     public function getDepartmentId(): int
@@ -92,6 +94,11 @@ class Employee implements IReadAndWrite
     public function getFullName(): string
     {
         return $this->firstName . ' ' . $this->lastName;
+    }
+
+    public function setGender(Gender $gender): void
+    {
+        $this->gender = $gender;
     }
 
 
@@ -164,7 +171,42 @@ public function getById(int $id): ?Employee
     return $employee;
 }
 
+public function setId(int $id): Employee
+{
+    $this->id = $id;
+    return $this;
+}
 
 
+    public function load():  array
+{
+
+    // Alle Zeilen der Datei lesen und Zeilenumbrüche ignorieren
+    $lines = file("csv/employees.csv", FILE_IGNORE_NEW_LINES);
+    $employeeArr = [];
+    // Jede Zeile durchlaufen
+    foreach ($lines as $line) {
+        // Zeile anhand von Kommas in ein Array aufteilen
+        $data = str_getcsv($line);
+        // Daten verarbeiten
+
+        $employeeArr[] = $data;
+    }
+    return $employeeArr;
+}
+public function buildEmployee(array $employeeArr): void
+{
+    foreach ($employeeArr as $employee) {
+        $newEmployee = new Employee();
+        $genderInstance =Gender::from($employee[1]);  //mit Gender::from() erzeugt enum Instance
+        $newEmployee -> setGender($genderInstance);
+        $newEmployee ->setFirstName($employee[2]);
+        $newEmployee ->setLastName($employee[3]);
+        $newEmployee ->setId($employee[0]);
+        $newEmployee -> setDepartmentId($employee[4]);
+        self::$employees[] =$newEmployee;
+    }
+
+}
 
 }

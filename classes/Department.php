@@ -127,6 +127,4 @@ class Department implements IReadAndWrite
         return $this;
     }
 
-
-
 }

@@ -1,5 +1,3 @@
-<?php
-?>
 <!doctype html>
 <html lang="en">
 <head>
@@ -9,7 +7,7 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>List Departments</title>
 </head>
-
+<body>
 <?php include 'views/nav.php'; ?>
 listDepartments
 <?php
@@ -17,7 +15,8 @@ listDepartments
 echo HTMLHelper::buildTable(['Id','Name','Löschen', 'Ändern'], Department::$departments);
 
 ?>
-
+</body>
+</html>
 <!--//-->
 <!--//$lines = file("csv/departments.csv", FILE_IGNORE_NEW_LINES);-->
 <!--//-->

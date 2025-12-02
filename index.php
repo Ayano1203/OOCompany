@@ -49,6 +49,8 @@ switch ($action) {
         $view = 'addEmployee';
         break;
     case 'showListEmployees':
+        $employeeArr= (new Employee())->load();
+        (new Employee())->buildEmployee($employeeArr);
         $view = 'listEmployees';
         break;
     default:
@@ -151,4 +153,5 @@ switch ($action) {
 //$view ='editDepartment';
 //$view ='listDepartments';
 include 'views/'.$view .'.php';
+
 

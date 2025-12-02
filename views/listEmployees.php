@@ -14,17 +14,7 @@
 listEmployees
 <?php
 
-$lines = file("csv/employees.csv", FILE_IGNORE_NEW_LINES);
-
-$employeesArr = [];
-// Jede Zeile durchlaufen
-foreach ($lines as $line) {
-// Zeile anhand von Kommas in ein Array aufteilen
-    $employeesArr[] = str_getcsv($line);
-}
-//print_r($departmentsArr);
-
-
+echo HTMLHelper::buildTable(['Id','Gender','Vorname', 'Nachname','DepartmentId','löschen','Ändern'], Employee::$employees);
 ?>
 <style>
     table, th, td {
@@ -33,22 +23,4 @@ foreach ($lines as $line) {
     }
 </style>
 
-<table>
-    <thead>
-    <tr>
-        <th></th>
-        <th></th>
-    </tr>
-    </thead>
-    <tbody>
-    <?php foreach ($employeesArr as $employee): ?>
-        <tr>
-            <?php foreach ($employee as $cell): ?>
-                <td><?= htmlspecialchars($cell) ?></td>
-            <?php endforeach; ?>
-        </tr>
-    <?php endforeach; ?>
-    </tbody>
-</table>
-</body>
-</html>
+
